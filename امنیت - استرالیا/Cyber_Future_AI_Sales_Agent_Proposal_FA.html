@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>پروپوزال پیاده‌سازی — سیستم هوشمند فروش B2B</title>
+<style>
+  :root{
+    --navy:#0f2438;
+    --navy-2:#173a5c;
+    --accent:#c9922f;
+    --accent-2:#e7b45c;
+    --paper:#ffffff;
+    --ink:#1c2733;
+    --muted:#5c6b7a;
+    --line:#e2e7ec;
+    --bg-soft:#f6f8fa;
+    --green:#1e7145;
+    --red:#a3352b;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Vazirmatn","Tahoma","Segoe UI",Arial,sans-serif;
+    color:var(--ink);
+    background:#e9edf1;
+    line-height:1.9;
+    direction:rtl;
+  }
+  .page{
+    max-width:960px;
+    margin:0 auto;
+    background:var(--paper);
+    box-shadow:0 0 40px rgba(0,0,0,.08);
+  }
+  .cover{
+    background:linear-gradient(155deg,var(--navy) 0%,var(--navy-2) 60%,#1d4a73 100%);
+    color:#fff;
+    padding:90px 70px 70px;
+    position:relative;
+    overflow:hidden;
+  }
+  .cover::after{
+    content:"";
+    position:absolute; left:-120px; top:-120px;
+    width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,146,47,.35),transparent 70%);
+  }
+  .cover .eyebrow{
+    letter-spacing:.05em; font-size:13px;
+    color:var(--accent-2); font-weight:600; margin-bottom:22px;
+  }
+  .cover h1{
+    font-size:34px; line-height:1.5; margin:0 0 18px; font-weight:700; max-width:680px;
+  }
+  .cover .sub{
+    font-size:16.5px; color:#d7e2ec; max-width:600px; margin-bottom:56px;
+  }
+  .cover .meta{
+    display:grid; grid-template-columns:1fr 1fr; gap:18px 40px;
+    border-top:1px solid rgba(255,255,255,.25); padding-top:26px; font-size:14.5px;
+    max-width:680px;
+  }
+  .cover .meta .label{ color:var(--accent-2); font-size:12px; margin-bottom:4px;}
+  .cover .badge{
+    position:relative; z-index:1;
+    display:inline-block; margin-top:34px; padding:9px 18px; border-radius:999px;
+    background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.35);
+    font-size:13.5px; font-weight:600;
+  }
+  .content{ padding:56px 70px 20px; }
+  h2.section-title{
+    font-size:22px; color:var(--navy); margin:52px 0 18px;
+    padding-bottom:10px; border-bottom:2px solid var(--accent);
+    display:flex; align-items:center; gap:10px;
+  }
+  h2.section-title .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:32px;height:32px;border-radius:8px;background:var(--navy);color:#fff;
+    font-size:14px; flex:none;
+  }
+  h3{ font-size:17px; color:var(--navy-2); margin:26px 0 10px; font-weight:700; }
+  p{ margin:0 0 14px; color:var(--ink); font-size:15px; }
+  .muted{ color:var(--muted); }
+  ul, ol{ margin:0 0 14px; padding-right:24px; padding-left:0; font-size:15px; }
+  li{ margin-bottom:8px; }
+  .lead{
+    font-size:16px; color:var(--navy-2); background:var(--bg-soft);
+    border-right:4px solid var(--accent); border-left:none; padding:18px 22px; border-radius:6px; margin:0 0 26px;
+  }
+  table{ width:100%; border-collapse:collapse; margin:14px 0 26px; font-size:14px; }
+  th, td{ border:1px solid var(--line); padding:10px 12px; text-align:right; vertical-align:top; }
+  th{ background:var(--navy); color:#fff; font-weight:600; font-size:13px; }
+  tr:nth-child(even) td{ background:var(--bg-soft); }
+  .tag{
+    display:inline-block; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700;
+  }
+  .tag.mvp{ background:#e7f3ec; color:var(--green); }
+  .tag.p2{ background:#eef2fb; color:#33468a; }
+  .tag.p3{ background:#fbeee4; color:#a1541b; }
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:18px 0 28px; }
+  .card{
+    border:1px solid var(--line); border-radius:10px; padding:18px 18px 16px; background:var(--bg-soft);
+  }
+  .card .kpi{ font-size:22px; font-weight:700; color:var(--navy-2); margin-bottom:2px;}
+  .card .kpi-label{ font-size:12px; color:var(--muted); }
+  .verdict{
+    display:flex; gap:20px; align-items:center; background:var(--navy);
+    color:#fff; border-radius:12px; padding:26px 28px; margin:18px 0 30px;
+  }
+  .verdict .big{ font-size:30px; font-weight:800; color:var(--accent-2); white-space:nowrap; }
+  .verdict .desc{ font-size:14.5px; color:#dbe6ef; }
+  .flow{
+    display:flex; flex-direction:column; align-items:center; margin:22px 0 30px;
+    font-size:14px;
+  }
+  .flow .box{
+    background:var(--navy); color:#fff; padding:12px 22px; border-radius:8px; font-weight:600;
+    box-shadow:0 3px 10px rgba(15,36,56,.25);
+  }
+  .flow .arrow{ width:2px; height:22px; background:#9fb0be; margin:2px 0; }
+  .flow .row{ display:flex; gap:26px; margin-top:4px; }
+  .flow .sub{
+    background:#fff; border:2px solid var(--navy-2); color:var(--navy-2); padding:10px 16px;
+    border-radius:8px; font-weight:600; text-align:center; min-width:150px;
+  }
+  .flow .sub .role{ display:block; font-size:12px; font-weight:500; color:var(--muted); margin-top:2px;}
+  .connector{ display:flex; justify-content:center; gap:26px; }
+  .connector .line{ width:2px; height:18px; background:#9fb0be; }
+  footer.doc-footer{
+    text-align:center; color:var(--muted); font-size:12.5px; padding:30px 20px 46px; border-top:1px solid var(--line); margin-top:40px;
+  }
+  .risk-high{ color:var(--red); font-weight:700; }
+  .risk-med{ color:#a1741b; font-weight:700; }
+  .risk-low{ color:var(--green); font-weight:700; }
+  .toc{ background:var(--bg-soft); border:1px solid var(--line); border-radius:10px; padding:22px 26px; margin:0 0 10px;}
+  .toc a{ color:var(--navy-2); text-decoration:none; font-size:14.5px; }
+  .toc ol{ columns:2; margin:0; }
+  .toc li{ margin-bottom:8px; break-inside:avoid; }
+  .callout{
+    border:1px dashed var(--accent); background:#fdf7ec; border-radius:8px; padding:14px 18px; font-size:14.5px; margin:14px 0 24px;
+  }
+  .signature{
+    display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:30px;
+  }
+  .signature .box{ border-top:1px solid var(--ink); padding-top:8px; font-size:13.5px; color:var(--muted); }
+  @media print{
+    body{ background:#fff; }
+    .page{ box-shadow:none; }
+    h2.section-title{ break-after:avoid; }
+    table, .card, .flow{ break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="eyebrow">پروپوزال پیاده‌سازی</div>
+    <h1>سیستم خودکار عامل هوشمند فروش B2B<br>بر بستر پلتفرم Claude</h1>
+    <div class="sub">نقشه‌ی راه مرحله‌ای و مبتنی بر مدیریت ریسک برای طراحی، ساخت و بهره‌برداری از موتور فروش هوشمند چندعامله برای شرکت Cyber Future — از یک نسخه‌ی اولیه‌ی سبک (MVP) تا یک خط تولید کاملاً خودکار و خودبهینه‌ساز.</div>
+    <div class="meta">
+      <div><div class="label">تهیه‌شده برای</div>Cyber Future Pty Ltd (آقای Ben Tan)</div>
+      <div><div class="label">تهیه‌کننده</div>ARKA</div>
+      <div><div class="label">تاریخ سند</div>۱۴ تیر ۱۴۰۵ (۵ ژوئیه ۲۰۲۶)</div>
+      <div><div class="label">شماره پروپوزال</div>CFA-AISALES-2026-01</div>
+    </div>
+    <div class="badge">اندازه‌ی پیشنهادی پروژه: متوسط &nbsp;•&nbsp; مدت‌زمان تخمینی: ۱۰ تا ۱۴ هفته</div>
+  </div>
+
+  <div class="content">
+
+    <div class="toc">
+      <strong style="color:var(--navy);">فهرست مطالب</strong>
+      <ol>
+        <li><a href="#exec">خلاصه‌ی مدیریتی</a></li>
+        <li><a href="#understanding">شرح و برداشت از پروژه</a></li>
+        <li><a href="#sizing">ارزیابی اندازه و پیچیدگی پروژه</a></li>
+        <li><a href="#architecture">معماری پیشنهادی</a></li>
+        <li><a href="#phasing">برنامه‌ی تحویل مرحله‌ای</a></li>
+        <li><a href="#timeline">جدول زمان‌بندی</a></li>
+        <li><a href="#cost">برآورد هزینه</a></li>
+        <li><a href="#compliance">ملاحظات انطباق و ریسک قانونی</a></li>
+        <li><a href="#team">تیم و نقش‌ها</a></li>
+        <li><a href="#assumptions">مفروضات و خارج از محدوده</a></li>
+        <li><a href="#risks">ثبت ریسک‌ها</a></li>
+        <li><a href="#next">گام‌های بعدی</a></li>
+        <li><a href="#glossary">پیوست — واژه‌نامه</a></li>
+      </ol>
+    </div>
+
+    <!-- 1 EXECUTIVE SUMMARY -->
+    <h2 class="section-title" id="exec"><span class="num">۱</span>خلاصه‌ی مدیریتی</h2>
+    <p class="lead">شرکت Cyber Future در حال بررسی ساخت یک سیستم فروش هوشمند خودکار و چندعامله است تا شرکت‌های متوسط استرالیایی دارای شکاف در انطباق امنیت سایبری را شناسایی کند، پیام‌های فروش اختصاصی برایشان بنویسد و پاسخ‌های دریافتی را دسته‌بندی کند — همه بر بستر پلتفرم Claude (Console، Agents، Skills، اتصال‌دهنده‌های MCP، استقرارهای زمان‌بندی‌شده، Outcomes و Dreaming). این سند، مفهوم اولیه را مرور کرده، راهنمایی‌های توافق‌شده‌ی طرفین درباره‌ی اجرای مرحله‌ای را در خود جای داده و یک پروپوزال پیاده‌سازی استاندارد و مستقل با محدوده، زمان‌بندی و برآورد هزینه‌ی مشخص ارائه می‌دهد.</p>
+    <p>به‌جای ساخت کل معماری چندعامله در یک مرحله، پیشنهاد می‌شود یک مدل تحویل سه‌مرحله‌ای دنبال شود — شروع با یک عامل‌هوشمند واحد (MVP) با تمرکز بر پیش‌نویسی پیام‌های فروش، سپس افزودن یکپارچه‌سازی ابزارها (CRM، ایمیل، زمان‌بندی جلسات)، و در نهایت مقیاس‌دهی به تیم کامل عامل‌های تخصصی همراه با تضمین کیفیت خودکار و بهینه‌سازی مستمر. این توالی، ریسک را کاهش می‌دهد، در همان ۳ تا ۴ هفته‌ی نخست یک محصول قابل‌استفاده تولید می‌کند و به Cyber Future اجازه می‌دهد نتایج را پیش از سرمایه‌گذاری بیشتر بسنجد.</p>
+
+    <div class="verdict">
+      <div class="big">متوسط</div>
+      <div class="desc">برآورد تلاش: <strong>۱۵۰ تا ۲۳۰ ساعت توسعه</strong> در سه فاز، تحویل‌شده طی <strong>۱۰ تا ۱۴ هفته‌ی تقویمی</strong>، با هزینه‌ی کل ساخت حدود <strong>۱۳,۰۰۰ تا ۲۰,۰۰۰ دلار آمریکا</strong> (بدون احتساب هزینه‌های جاری پلتفرم/API و اشتراک‌ها). دلایل کامل طبقه‌بندی در بخش ۳ آمده است.</div>
+    </div>
+
+    <div class="grid3">
+      <div class="card">
+        <div class="kpi">۳</div>
+        <div class="kpi-label">فاز تحویل</div>
+      </div>
+      <div class="card">
+        <div class="kpi">۱۰ تا ۱۴ هفته</div>
+        <div class="kpi-label">مدت کل پروژه</div>
+      </div>
+      <div class="card">
+        <div class="kpi">~۳ تا ۴ هفته</div>
+        <div class="kpi-label">تا اولین نسخه‌ی کارکردی (MVP)</div>
+      </div>
+    </div>
+
+    <!-- 2 PROJECT UNDERSTANDING -->
+    <h2 class="section-title" id="understanding"><span class="num">۲</span>شرح و برداشت از پروژه</h2>
+    <p>شرکت Cyber Future Australia خدمات امنیت سایبری (ارزیابی آسیب‌پذیری، مرکز عملیات امنیتی مدیریت‌شده، انطباق با چارچوب‌هایی مانند ACSC Essential Eight و ISO 27001) را به سازمان‌های متوسط استرالیایی ارائه می‌دهد. این کسب‌وکار می‌خواهد فعالیت‌های ابتدای قیف فروش B2B — تحقیق درباره‌ی مشتریان بالقوه، ارسال پیام‌های شخصی‌سازی‌شده و دسته‌بندی پاسخ‌ها — را با استفاده از عامل‌های هوش مصنوعی به‌جای تیم سنتی SDR خودکار کند.</p>
+    <p>یک مفهوم ساختاری اولیه توسط یک دانشجوی موقت هوش مصنوعی/یادگیری ماشین تهیه و برای بررسی به اشتراک گذاشته شد. این طرح معماری نهایی زیر را توصیف می‌کند:</p>
+    <ul>
+      <li>یک <strong>عامل اصلی («مدیر فروش»)</strong> که کل خط تولید را هدایت می‌کند و قواعد انطباق را اجرا می‌کند؛</li>
+      <li>سه <strong>عامل تخصصی زیرمجموعه</strong> — <em>کاوشگر سرنخ</em> (تحقیق بازار و ساخت لیست)، <em>نویسنده و SDR</em> (نگارش پیام فروش شخصی‌سازی‌شده)، و <em>تحلیل‌گر نهایی‌سازی معامله</em> (دسته‌بندی پاسخ و ارجاع)؛</li>
+      <li>یک پایگاه دانش شامل <strong>Skills</strong> (کتابچه‌ی راهنما، پروفایل مشتری ایده‌آل، لحن برند) به‌جای فاین‌تیون مدل؛</li>
+      <li><strong>اتصال‌دهنده‌های MCP</strong> برای CRM (هاب‌اسپات/سیلزفورس)، ارسال ایمیل/لینکدین و ابزارهای فایل/باش؛</li>
+      <li>اتوماسیون سطح پلتفرم از طریق <strong>استقرارهای زمان‌بندی‌شده</strong>، یک قاعده‌ی کیفیت‌سنجی خودکار به نام <strong>Outcomes</strong>، و فرآیند پس‌زمینه‌ای <strong>Dreaming</strong> برای یادگیری مستمر از جلسات پیشین.</li>
+    </ul>
+    <p>در بررسی داخلی بعدی (رشته‌ی ایمیل، ۲۵ تا ۲۷ ژوئن ۲۰۲۶)، این پروپوزال به‌عنوان یک چشم‌انداز بلندمدت قوی با تمرکز درست بر مهندسی پایگاه دانش به‌جای آموزش مدل ارزیابی شد، اما فاقد نقشه‌ی راه اجرایی مرحله‌ای بود. توصیه‌ی مرحله‌بندی — ابتدا MVP، سپس یکپارچه‌سازی ابزارها، و در نهایت مقیاس‌دهی به سیستم چندعامله‌ی کامل — مورد تأیید آقای Ben Tan قرار گرفته و ستون فقرات این پروپوزال را تشکیل می‌دهد. Cyber Future همچنین بودجه‌ی عملیاتی اولیه‌ی <strong>۱۰۰ دلار آمریکا در ماه</strong> از اعتبار پلتفرم Claude را اعلام کرده که در این پروپوزال به‌عنوان یک هدف هزینه‌ی جاری برای اعتبارسنجی در فاز اول در نظر گرفته شده است (بخش ۸ را ببینید).</p>
+
+    <div class="callout">
+      <strong>نکته درباره‌ی محدوده‌ی این سند:</strong> این پروپوزال، ساخت مهندسی سیستم توصیف‌شده در بالا را پوشش می‌دهد. فرض بر این است که Cyber Future محتوای تخصصی زیربنایی (کتابچه‌ی خدمات، نمونه‌کارها، قیمت‌گذاری، راهنمای لحن برند) را فراهم می‌کند و حساب‌ها/مجوزهای لازم پلتفرم Claude، CRM و ایمیل را در اختیار دارد یا اجازه‌ی تهیه‌ی آن‌ها را به تیم اجرایی می‌دهد.
+    </div>
+
+    <!-- 3 SIZING -->
+    <h2 class="section-title" id="sizing"><span class="num">۳</span>ارزیابی اندازه و پیچیدگی پروژه</h2>
+    <p>این پروژه را <strong>یک پروژه‌ی متوسط</strong> (نه کوچک، نه بزرگ) طبقه‌بندی می‌کنیم. دلایل:</p>
+    <table>
+      <tr><th style="width:26%">عامل</th><th style="width:37%">چرا به‌سمت «متوسط» می‌رود</th><th>چرا «کوچک» یا «بزرگ» نیست</th></tr>
+      <tr>
+        <td>بهره‌گیری از پلتفرم</td>
+        <td>ساخته‌شده روی پلتفرم مدیریت‌شده‌ی عامل‌های Claude (Agents، Skills، MCP، استقرارهای زمان‌بندی‌شده، Outcomes) — نیازی به مهندسی موتور ارکستراسیون سفارشی، پایگاه‌داده یا زیرساخت میزبانی از صفر نیست.</td>
+        <td><span class="risk-low">بزرگ نیست</span> — ساخت یک پلتفرم چندعامله‌ی کاملاً سفارشی بدون بستر مدیریت‌شده، معمولاً ۴۰۰+ ساعت و چند مهندس نیاز دارد.</td>
+      </tr>
+      <tr>
+        <td>تعداد یکپارچه‌سازی‌ها</td>
+        <td>حداقل به دو یکپارچه‌سازی سیستم خارجی (CRM + ایمیل/لینکدین) نیاز دارد که هرکدام به احراز هویت، نگاشت داده و تدابیر ایمنی مبتنی بر تأیید انسانی نیاز دارند.</td>
+        <td><span class="risk-med">کوچک نیست</span> — یک چت‌بات تک‌عامله یا یک اسکریپت یک‌باره بدون یکپارچه‌سازی سیستم خارجی معمولاً ۲۰ تا ۴۰ ساعت است.</td>
+      </tr>
+      <tr>
+        <td>حساسیت حوزه و انطباق قانونی</td>
+        <td>محتوای فروش خروجی که به ادعاهای امنیت سایبری و قوانین حریم‌خصوصی/مصرف‌کننده‌ی استرالیا مربوط می‌شود، نیازمند مهندسی پرامپت دقیق، حفاظ‌های ایمنی و یک گام الزامی تأیید انسانی پیش از ارسال هر پیام است (بخش ۸).</td>
+        <td>هزینه‌ی مهندسی و بازبینی واقعی فراتر از یک ابزار کاملاً داخلی اضافه می‌کند، اما نیازمند یک جریان کاری مهندسی حقوقی/انطباق اختصاصی نیست.</td>
+      </tr>
+      <tr>
+        <td>ارکستراسیون چندعامله</td>
+        <td>سه عامل تخصصی به‌همراه یک ارکستراتور، هرکدام با ابزارها، پرامپت‌ها و معیارهای موفقیت (قواعد Outcomes) متفاوت — به‌طور محسوسی پیچیده‌تر از یک دستیار تک‌پرامپتی است.</td>
+        <td>پیچیدگی محدود است چون مسئولیت‌های هر عامل زیرمجموعه محدود و پی‌درپی هستند، نه عمیقاً وابسته به هم.</td>
+      </tr>
+      <tr>
+        <td>تحویل مرحله‌ای</td>
+        <td>کل محدوده در ۳ فاز و ۱۰ تا ۱۴ هفته گسترده شده و بازخورد و تکرار مشتری در هر فاز لحاظ شده است.</td>
+        <td>قابل‌مقایسه با یک پروژه‌ی معمول اتوماسیون/یکپارچه‌سازی با اندازه‌ی متوسط است، نه یک ساخت پلتفرم چندفصلی.</td>
+      </tr>
+    </table>
+    <p class="muted">اگر Cyber Future بخواهد پس از فاز اول متوقف شود، آن فاز به‌تنهایی به‌درستی به‌عنوان یک پروژه‌ی <strong>کوچک</strong> طبقه‌بندی می‌شود (حدود ۴۰ تا ۶۰ ساعت، ۳ تا ۴ هفته). طبقه‌بندی «متوسط» مربوط به کل محدوده‌ی سه‌فازی توصیف‌شده در این سند است.</p>
+
+    <!-- 4 ARCHITECTURE -->
+    <h2 class="section-title" id="architecture"><span class="num">۴</span>معماری پیشنهادی</h2>
+    <p>معماری نهاییِ هدف (که به‌صورت تدریجی طی سه فاز تحویل داده می‌شود) بازتاب‌دهنده‌ی همان ساختار اولیه‌ی پیشنهادی است:</p>
+    <div class="flow">
+      <div class="box">عامل اصلی — «مدیر فروش» (ارکستراتور)</div>
+      <div class="arrow"></div>
+      <div class="connector"><div class="line"></div><div class="line"></div><div class="line"></div></div>
+      <div class="row">
+        <div class="sub">کاوشگر سرنخ<span class="role">تحقیق بازار و ساخت لیست</span></div>
+        <div class="sub">نویسنده و SDR<span class="role">نگارش پیام فروش شخصی‌سازی‌شده</span></div>
+        <div class="sub">تحلیل‌گر نهایی‌سازی<span class="role">دسته‌بندی پاسخ و ارجاع</span></div>
+      </div>
+    </div>
+    <p>لایه‌های پشتیبان:</p>
+    <ul>
+      <li><strong>پایگاه دانش («Skills»):</strong> کتابچه‌ی خدمات، پروفایل مشتری ایده‌آل (صنعت، اندازه‌ی شرکت، پشته‌ی فناوری)، راهنمای لحن برند و نمونه‌کارها — بدون نیاز به فاین‌تیون مدل.</li>
+      <li><strong>یکپارچه‌سازی ابزارها (MCP):</strong> CRM (هاب‌اسپات/سیلزفورس) برای همگام‌سازی مخاطب و مرحله‌ی معامله؛ ارسال ایمیل/لینکدین با یک گیت تأیید انسانی الزامی؛ ابزارهای فایل/باش برای لیست سرنخ‌ها و لاگ‌های ساخت‌یافته.</li>
+      <li><strong>لایه‌ی اتوماسیون:</strong> استقرارهای زمان‌بندی‌شده برای اجراهای دوره‌ای تولید سرنخ و بررسی صندوق ورودی؛ یک قاعده‌ی Outcomes که کیفیت سرنخ و کیفیت پیام فروش را پیش از هرگونه ارسال به‌طور خودکار می‌سنجد؛ و Dreaming برای استخراج الگو در بازه‌ی زمانی طولانی‌تر از جلسات پیشین.</li>
+    </ul>
+
+    <!-- 5 PHASING -->
+    <h2 class="section-title" id="phasing"><span class="num">۵</span>برنامه‌ی تحویل مرحله‌ای</h2>
+
+    <h3><span class="tag mvp">فاز ۱ · MVP</span> &nbsp; دستیار فروش هوشمند تکی</h3>
+    <p><strong>هدف:</strong> اثبات حلقه‌ی ارزش اصلی — تحقیق، نگارش شخصی‌سازی‌شده و خلاصه‌سازی پاسخ‌ها — با یک عامل واحد و بدون یکپارچه‌سازی سیستم خارجی در این مرحله.</p>
+    <ul>
+      <li>ساخت پایگاه دانش: کتابچه‌ی خدمات، تعریف ICP، راهنمای لحن برند به‌صورت اسناد Skills.</li>
+      <li>پیکربندی یک عامل Claude با ابزارهای جست‌وجو و بازیابی وب برای شناسایی شرکت‌های کاندید و تولید لیست سرنخ ساخت‌یافته (CSV).</li>
+      <li>پیاده‌سازی منطق نگارش پیام فروش که دردهای مشتری بالقوه را به خدمات Cyber Future نگاشت می‌کند، همراه با حفاظ‌های لحن برند و عدم استفاده از تاکتیک‌های ترسانه.</li>
+      <li>پیاده‌سازی خلاصه‌سازی پاسخ‌ها (از طریق کپی دستی یا خروجی صندوق ورودی) به دسته‌های اعتراض، درخواست قیمت و درخواست جلسه.</li>
+      <li>اجرای آزمایشی دستی با Cyber Future روی ۱۵ تا ۲۰ سرنخ واقعی؛ جمع‌آوری بازخورد و تنظیم پرامپت‌ها/Skills.</li>
+    </ul>
+    <p><strong>خروجی‌ها:</strong> جریان کاری عامل تکی کارکردی، فایل‌های Skills/پایگاه دانش، نمونه‌ی لیست سرنخ و پیش‌نویس پیام‌ها، راهنمای کوتاه استفاده.</p>
+    <p><strong>تلاش:</strong> ۴۰ تا ۶۰ ساعت &nbsp;|&nbsp; <strong>مدت‌زمان:</strong> ۳ تا ۴ هفته &nbsp;|&nbsp; <strong>معیار خروج:</strong> تأیید کیفیت پیام‌های فروش روی یک نمونه توسط Cyber Future و تأیید رویکرد پیش از شروع کار یکپارچه‌سازی.</p>
+
+    <h3><span class="tag p2">فاز ۲ · یکپارچه‌سازی</span> &nbsp; ابزارها و اتوماسیون پایه‌ی جریان کاری</h3>
+    <p><strong>هدف:</strong> اتصال MVP به سیستم‌های واقعی کسب‌وکار و معرفی یک جریان کاری ارسال ایمن و مبتنی بر تأیید انسانی.</p>
+    <ul>
+      <li>یکپارچه‌سازی CRM (هاب‌اسپات یا سیلزفورس، بر اساس ترجیح مشتری): بررسی سرنخ تکراری، ایجاد مخاطب، به‌روزرسانی مرحله‌ی معامله.</li>
+      <li>یکپارچه‌سازی ارسال ایمیل همراه با یک گام تأیید انسانی الزامی پیش از خروج هر پیام از سیستم.</li>
+      <li>یکپارچه‌سازی لینک تقویم/زمان‌بندی برای رزرو جلسه.</li>
+      <li>اتوماسیون پایه‌ی جریان کاری: اجراهای رخدادمحور به‌جای اجرای کاملاً دستی؛ ثبت لاگ ساخت‌یافته از هر سرنخ و هر اقدام پیام فروش برای قابلیت ممیزی.</li>
+      <li>راه‌اندازی خزانه‌ی امن اعتبارنامه و محدودسازی دسترسی برای تمام سیستم‌های متصل.</li>
+    </ul>
+    <p><strong>خروجی‌ها:</strong> یکپارچه‌سازی CRM و ایمیل/تقویم، رابط یا فرآیند صف تأییدیه، لاگ ممیزی، مستندات به‌روزشده.</p>
+    <p><strong>تلاش:</strong> ۵۰ تا ۷۰ ساعت &nbsp;|&nbsp; <strong>مدت‌زمان:</strong> ۳ تا ۴ هفته &nbsp;|&nbsp; <strong>معیار خروج:</strong> جریان کامل از کشف سرنخ تا ارسال ایمیل تأییدشده توسط انسان، با انعکاس صحیح هر مرحله در CRM.</p>
+
+    <h3><span class="tag p3">فاز ۳ · مقیاس‌دهی</span> &nbsp; تیم چندعامله، تضمین کیفیت و بهینه‌سازی مستمر</h3>
+    <p><strong>هدف:</strong> گسترش به معماری کامل چندعامله‌ی تخصصی همراه با تضمین کیفیت خودکار و عملیات زمان‌بندی‌شده‌ی کم‌دخالت.</p>
+    <ul>
+      <li>تفکیک عامل MVP به سه عامل تخصصی (کاوشگر سرنخ، نویسنده و SDR، تحلیل‌گر نهایی‌سازی) زیر نظر ارکستراتور مدیر فروش.</li>
+      <li>تعریف و پیاده‌سازی قواعد Outcomes (مثلاً بررسی تطابق ICP برای لیست سرنخ‌ها؛ بررسی محلی‌سازی/ذکر الزامات قانونی/عدم غلط املایی برای متن پیام‌ها) با رفتار خودکار رد و تلاش مجدد.</li>
+      <li>پیکربندی استقرارهای زمان‌بندی‌شده (مثلاً اجرای هفتگی تولید سرنخ، بررسی صندوق ورودی هر ۲ ساعت).</li>
+      <li>فعال‌سازی Dreaming برای استخراج الگوی ناهمزمان از اعتراض‌ها و ردها، با به‌روزرسانی حافظه‌ی بلندمدت.</li>
+      <li>تست بار و کارایی؛ بهبود ارگونومی گیت تأیید بر اساس داده‌های استفاده‌ی فاز ۲.</li>
+    </ul>
+    <p><strong>خروجی‌ها:</strong> استقرار کامل چندعامله، قواعد Outcomes مستندشده، پیکربندی اجرای زمان‌بندی‌شده، فعال‌سازی Dreaming، مستندات تحویل و جلسه‌ی آموزشی برای کارکنان Cyber Future.</p>
+    <p><strong>تلاش:</strong> ۷۰ تا ۱۰۰ ساعت &nbsp;|&nbsp; <strong>مدت‌زمان:</strong> ۴ تا ۶ هفته &nbsp;|&nbsp; <strong>معیار خروج:</strong> سیستم طبق زمان‌بندی و با حداقل دخالت دستی اجرا می‌شود و آستانه‌های توافق‌شده‌ی کیفیت سرنخ و پیام فروش را برای دو چرخه‌ی هفتگی متوالی برآورده می‌کند.</p>
+
+    <!-- 6 TIMELINE -->
+    <h2 class="section-title" id="timeline"><span class="num">۶</span>جدول زمان‌بندی</h2>
+    <table>
+      <tr><th>هفته</th><th>۱</th><th>۲</th><th>۳</th><th>۴</th><th>۵</th><th>۶</th><th>۷</th><th>۸</th><th>۹</th><th>۱۰</th><th>۱۱</th><th>۱۲</th><th>۱۳</th><th>۱۴</th></tr>
+      <tr><td><strong>فاز ۱ — MVP</strong></td><td colspan="4" style="background:#e7f3ec;text-align:center;">●●●●</td><td colspan="10"></td></tr>
+      <tr><td><strong>فاز ۲ — یکپارچه‌سازی</strong></td><td colspan="4"></td><td colspan="4" style="background:#eef2fb;text-align:center;">●●●●</td><td colspan="6"></td></tr>
+      <tr><td><strong>فاز ۳ — مقیاس‌دهی</strong></td><td colspan="8"></td><td colspan="6" style="background:#fbeee4;text-align:center;">●●●●●●</td></tr>
+    </table>
+    <p class="muted">این زمان‌بندی بر اساس بازخورد سریع مشتری (ظرف ۲ تا ۳ روز کاری در هر چرخه‌ی بازبینی) و تهیه‌ی به‌موقع دسترسی CRM/ایمیل است. تأخیر در دسترسی یا محتوا (کتابچه، نمونه‌کارها) زمان‌بندی را متناسباً افزایش می‌دهد.</p>
+
+    <h2 class="section-title" id="cost"><span class="num">۷</span>برآورد هزینه</h2>
+    <p>هزینه بر اساس برآورد ساعت‌کاری با نرخ ترکیبی <strong>۷۰ دلار آمریکا در ساعت</strong> برای مهندسی هوش مصنوعی/عامل‌ها ارائه شده است (متناسب با بازار محلی یا توافق قیمت ثابت قابل‌تنظیم است). ارقام بدون احتساب مالیات و هزینه‌ی اشتراک سرویس‌های ثالث است.</p>
+    <table>
+      <tr><th>فاز</th><th>تلاش (ساعت)</th><th>هزینه با نرخ ۷۰ دلار/ساعت</th><th>مدت‌زمان</th></tr>
+      <tr><td>فاز ۱ — MVP</td><td>۴۰ تا ۶۰</td><td>۲,۸۰۰ تا ۴,۲۰۰ دلار</td><td>۳ تا ۴ هفته</td></tr>
+      <tr><td>فاز ۲ — یکپارچه‌سازی</td><td>۵۰ تا ۷۰</td><td>۳,۵۰۰ تا ۴,۹۰۰ دلار</td><td>۳ تا ۴ هفته</td></tr>
+      <tr><td>فاز ۳ — مقیاس‌دهی</td><td>۷۰ تا ۱۰۰</td><td>۴,۹۰۰ تا ۷,۰۰۰ دلار</td><td>۴ تا ۶ هفته</td></tr>
+      <tr><td><strong>مجموع هزینه‌ی ساخت</strong></td><td><strong>۱۶۰ تا ۲۳۰</strong></td><td><strong>۱۱,۲۰۰ تا ۱۶,۱۰۰ دلار</strong></td><td><strong>۱۰ تا ۱۴ هفته</strong></td></tr>
+    </table>
+    <p class="muted">توصیه می‌شود ۱۵ تا ۲۰ درصد ذخیره‌ی احتیاطی به مجموع بالا برای اصلاح محدوده در فازهای ۲ و ۳ افزوده شود که بودجه‌ی واقعی ساخت را به حدود <strong>۱۳,۰۰۰ تا ۱۹,۵۰۰ دلار</strong> می‌رساند.</p>
+
+    <h3>هزینه‌های جاری بهره‌برداری (پس از تحویل، ماهانه)</h3>
+    <table>
+      <tr><th>مورد</th><th>هزینه‌ی ماهانه‌ی تخمینی</th><th>توضیحات</th></tr>
+      <tr><td>مصرف پلتفرم Claude (API/اعتبار)</td><td>۱۵۰ تا ۴۰۰+ دلار</td><td>متناسب با حجم سرنخ و تعداد اجراها متغیر است؛ بودجه‌ی اولیه‌ی پیشنهادی ۱۰۰ دلار در ماه احتمالاً پس از فعال‌سازی هم‌زمان اجرای هفتگی تولید سرنخ و بررسی هر ۲ ساعته کافی نخواهد بود — مصرف واقعی را در پایان فاز ۱ پیش از تعهد به سرعت اجرای فاز ۳ اعتبارسنجی کنید.</td>
+      <tr><td>اشتراک CRM (در صورت نداشتن مجوز فعلی)</td><td>۲۰ تا ۹۰ دلار / کاربر</td><td>بسته به سطح اشتراک فعلی هاب‌اسپات/سیلزفورس.</td></tr>
+      <tr><td>ابزار ارسال ایمیل / تحویل‌پذیری</td><td>۰ تا ۵۰ دلار</td><td>بسته به صندوق پستی/سرویس ارسال فعلی.</td></tr>
+      <tr><td>نگهداری و تنظیم پرامپت (قرارداد اختیاری)</td><td>۴۰۰ تا ۹۰۰ دلار</td><td>برای ۲ تا ۳ ماه نخست پس از راه‌اندازی جهت تنظیم قواعد و متن بر اساس پاسخ‌های واقعی توصیه می‌شود.</td></tr>
+    </table>
+
+    <!-- 8 COMPLIANCE -->
+    <h2 class="section-title" id="compliance"><span class="num">۸</span>ملاحظات انطباق و ریسک قانونی</h2>
+    <p>ارسال خودکار پیام فروش B2B در استرالیا باید از همان روز اول با دو قانون زیر هماهنگ باشد:</p>
+    <ul>
+      <li><strong>قانون هرزنامه ۲۰۰۳ (Spam Act):</strong> پیام‌های الکترونیکی تجاری نیازمند رضایت (که در روابط B2B گاهی از طریق «رابطه‌ی تجاری معقول» قابل استنباط است، اما باید برای هر پیام جداگانه ارزیابی شود)، هویت شفاف فرستنده و مکانیزم لغو اشتراک کارآمد است.</li>
+      <li><strong>قانون حریم خصوصی ۱۹۸۸ و اصول حریم خصوصی استرالیا:</strong> ذخیره و پردازش اطلاعات شخصی مشتریان بالقوه و تصمیم‌گیرندگان (نام، سمت، اطلاعات تماس) در CRM و در بستر ابزار هوش مصنوعی باید مطابق سیاست حریم خصوصی و رویه‌های مدیریت داده‌ی مشتری باشد.</li>
+    </ul>
+    <p>بر همین اساس، این پروپوزال کنترل‌های زیر را <strong>الزامی</strong> (نه اختیاری) در نظر می‌گیرد: یک گام تأیید انسانی پیش از ارسال هر پیام ایمیل/لینکدین (همان‌طور که در مفهوم اولیه نیز ذکر شده)، یک حفاظ عدم جعل ادعاهای شکاف امنیتی، و ثبت لاگ ممیزی از هر پیام ارسال‌شده و هر سرنخ تماس‌گرفته‌شده.</p>
+
+    <!-- 9 TEAM -->
+    <h2 class="section-title" id="team"><span class="num">۹</span>تیم و نقش‌ها</h2>
+    <table>
+      <tr><th>نقش</th><th>مسئولیت</th><th>میزان درگیری تقریبی</th></tr>
+      <tr><td>مهندس هوش مصنوعی/عامل‌ها (مسئول اصلی ساخت)</td><td>طراحی عامل/Skill، مهندسی پرامپت، یکپارچه‌سازی MCP، قواعد Outcomes، استقرار</td><td>تمام‌وقت در طول هر سه فاز</td></tr>
+      <tr><td>پشتیبانی یکپارچه‌سازی (پاره‌وقت، فاز ۲ تا ۳)</td><td>جزئیات API سیستم CRM/ایمیل، راه‌اندازی خزانه‌ی اعتبارنامه</td><td>در صورت نیاز، حدود ۱۰ تا ۱۵ ساعت مجموع</td></tr>
+      <tr><td>ذی‌نفع Cyber Future (آقای Ben Tan یا نماینده)</td><td>ارائه‌ی محتوای کتابچه/ICP/برند، بازبینی نمونه‌های پیام فروش، تأیید هر گیت مرحله‌ای</td><td>۲ تا ۴ ساعت در هفته در طول فازهای فعال</td></tr>
+    </table>
+
+    <!-- 10 ASSUMPTIONS -->
+    <h2 class="section-title" id="assumptions"><span class="num">۱۰</span>مفروضات و خارج از محدوده</h2>
+    <h3>مفروضات</h3>
+    <ul>
+      <li>Cyber Future محتوای منبع را فراهم می‌کند: شرح خدمات، مدل قیمت‌گذاری، نمونه‌کارها و راهنمای لحن برند، یا برای مصاحبه‌ی ساخت‌یافته جهت تولید آن‌ها در دسترس است.</li>
+      <li>Cyber Future حساب پلتفرم Claude، مجوز CRM و حساب ارسال ایمیل را دارد (یا تهیه‌ی آن‌ها را به تیم اجرایی مجاز می‌کند).</li>
+      <li>تمام پیام‌های خروجی در طول فازهای ۱ تا ۳ همچنان با تأیید انسانی ارسال می‌شوند (بخش ۸)؛ ارسال کاملاً خودکار به‌عنوان یک ارتقاء آتی و جداگانه در نظر گرفته می‌شود، نه بخشی از این محدوده.</li>
+      <li>اتوماسیون مستقیم لینکدین (اتصال/پیام‌رسانی خودکار) به‌دلیل محدودیت‌های شرایط استفاده‌ی لینکدین در مورد فعالیت خودکار، از این محدوده <strong>خارج</strong> است؛ خروجی لینکدین محدود به نگارش محتوا برای ارسال دستی است مگر مشتری صراحتاً این ریسک پلتفرمی را بپذیرد.</li>
+    </ul>
+    <h3>خارج از محدوده</h3>
+    <ul>
+      <li>توسعه‌ی سفارشی CRM یا وب‌سایت.</li>
+      <li>تبلیغات پولی یا کانال‌های بازاریابی غیر هوش‌مصنوعی.</li>
+      <li>بازبینی حقوقی متن پیام‌های فروش (توصیه می‌شود به‌عنوان یک وظیفه‌ی حقوقی سمت مشتری یا شخص ثالث پیش از راه‌اندازی فاز ۲ انجام شود).</li>
+      <li>مهاجرت داده‌ی سرنخ‌های تاریخی موجود (در صورت نیاز می‌تواند جداگانه محدوده‌بندی شود).</li>
+    </ul>
+
+    <!-- 11 RISKS -->
+    <h2 class="section-title" id="risks"><span class="num">۱۱</span>ثبت ریسک‌ها</h2>
+    <table>
+      <tr><th>ریسک</th><th>احتمال</th><th>تأثیر</th><th>راهکار کاهش</th></tr>
+      <tr><td>تجاوز مصرف ماهانه‌ی هوش مصنوعی از بودجه‌ی هدف ۱۰۰ دلار</td><td class="risk-high">بالا</td><td>متوسط</td><td>سنجش هزینه‌ی واقعی توکن/اجرا در پایان فاز ۱ پیش از افزایش سرعت زمان‌بندی در فاز ۳.</td></tr>
+      <tr><td>ادراک پیام فروش به‌عنوان عمومی یا غیرمنطبق با قانون</td><td class="risk-med">متوسط</td><td>بالا</td><td>قاعده‌ی Outcomes با رد و بازنویسی خودکار؛ گیت تأیید انسانی الزامی.</td></tr>
+      <tr><td>تأخیر در دسترسی API سمت مشتری CRM/ایمیل به‌دلیل تأیید IT</td><td class="risk-med">متوسط</td><td>متوسط</td><td>درخواست تهیه‌ی دسترسی در آغاز فاز ۱، هم‌زمان با ساخت MVP.</td></tr>
+      <tr><td>محدودیت حساب لینکدین به‌دلیل فعالیت خودکار</td><td class="risk-low">پایین (در صورت رعایت محدوده)</td><td>بالا</td><td>حذف ارسال خودکار لینکدین از محدوده؛ فقط ارسال دستی.</td></tr>
+      <tr><td>گسترش نامحدود محدوده از انتظارات معماری «حالت نهایی»</td><td class="risk-med">متوسط</td><td>متوسط</td><td>تأیید گیت هر فاز؛ هر فاز دارای معیار خروج مشخص پیش از تأمین بودجه‌ی فاز بعدی است.</td></tr>
+    </table>
+
+    <!-- 12 NEXT STEPS -->
+    <h2 class="section-title" id="next"><span class="num">۱۲</span>گام‌های بعدی</h2>
+    <ol>
+      <li>بازبینی و تأیید مرحله‌بندی، زمان‌بندی و مفروضات بودجه‌ی این پروپوزال.</li>
+      <li>ارائه (یا برنامه‌ریزی مصاحبه برای تولید) ورودی‌های پایگاه دانش فاز ۱: کتابچه، ICP، راهنمای لحن برند.</li>
+      <li>تأیید انتخاب پلتفرم CRM (هاب‌اسپات یا سیلزفورس) و آغاز تهیه‌ی دسترسی.</li>
+      <li>تأیید نهایی بیانیه‌ی کار فاز ۱ و برنامه‌ریزی آغاز پروژه.</li>
+    </ol>
+
+    <div class="signature">
+      <div class="box">تأیید مشتری — Cyber Future Pty Ltd (آقای Ben Tan)<br>تاریخ: ____________________</div>
+      <div class="box">تأیید تیم اجرایی<br>تاریخ: ____________________</div>
+    </div>
+
+    <!-- 13 GLOSSARY -->
+    <h2 class="section-title" id="glossary"><span class="num">۱۳</span>پیوست — واژه‌نامه‌ی اصطلاحات پلتفرم Claude</h2>
+    <table>
+      <tr><th>اصطلاح</th><th>معنی</th></tr>
+      <tr><td>Agent (عامل)</td><td>یک دستیار مبتنی بر Claude که با یک پرامپت سیستمی، ابزارها و Skills برای انجام یک نقش مشخص پیکربندی شده است.</td></tr>
+      <tr><td>Skills</td><td>اسناد دانش ساخت‌یافته (کتابچه‌های راهنما، راهنماها، داده‌های مرجع) که یک عامل به‌جای فاین‌تیون به آن‌ها مراجعه می‌کند.</td></tr>
+      <tr><td>اتصال‌دهنده‌ی MCP (پروتکل زمینه‌ی مدل)</td><td>یک رابط استاندارد که به عامل اجازه می‌دهد به‌صورت امن با ابزارها/سیستم‌های خارجی (مثلاً CRM یا سرویس ایمیل) تماس بگیرد.</td></tr>
+      <tr><td>خزانه‌ی امن اعتبارنامه</td><td>ذخیره‌سازی امن کلیدهای API/اعتبارنامه‌های استفاده‌شده توسط یکپارچه‌سازی‌های ابزار عامل.</td></tr>
+      <tr><td>استقرار زمان‌بندی‌شده</td><td>پیکربندی مشابه cron که یک عامل را در زمان‌های مشخص برای اجرای یک جریان کاری تعریف‌شده بیدار می‌کند.</td></tr>
+      <tr><td>Outcomes</td><td>یک گام سنجش خودکار که خروجی عامل را در برابر یک قاعده‌ی تعریف‌شده بررسی می‌کند و در صورت شکست، تلاش مجدد را اجبار می‌کند.</td></tr>
+      <tr><td>Dreaming</td><td>یک فرآیند پس‌زمینه که جلسات پیشین عامل را در طول زمان تحلیل می‌کند تا الگوها را استخراج کرده و حافظه‌ی بلندمدت را به‌روز کند.</td></tr>
+    </table>
+
+    <footer class="doc-footer">
+      تهیه‌شده برای Cyber Future Pty Ltd · شماره‌ی پروپوزال CFA-AISALES-2026-01 · این سند محرمانه بوده و صرفاً برای مخاطب مشخص‌شده تهیه شده است.
+    </footer>
+
+  </div>
+</div>
+</body>
+</html>

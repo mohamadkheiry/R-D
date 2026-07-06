@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI-Powered B2B Sales Agent System — Implementation Proposal</title>
+<style>
+  :root{
+    --navy:#0f2438;
+    --navy-2:#173a5c;
+    --accent:#c9922f;
+    --accent-2:#e7b45c;
+    --paper:#ffffff;
+    --ink:#1c2733;
+    --muted:#5c6b7a;
+    --line:#e2e7ec;
+    --bg-soft:#f6f8fa;
+    --green:#1e7145;
+    --red:#a3352b;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:#e9edf1;
+    line-height:1.65;
+  }
+  .page{
+    max-width:960px;
+    margin:0 auto;
+    background:var(--paper);
+    box-shadow:0 0 40px rgba(0,0,0,.08);
+  }
+  .cover{
+    background:linear-gradient(155deg,var(--navy) 0%,var(--navy-2) 60%,#1d4a73 100%);
+    color:#fff;
+    padding:90px 70px 70px;
+    position:relative;
+    overflow:hidden;
+  }
+  .cover::after{
+    content:"";
+    position:absolute; right:-120px; top:-120px;
+    width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,146,47,.35),transparent 70%);
+  }
+  .cover .eyebrow{
+    letter-spacing:.18em; text-transform:uppercase; font-size:12.5px;
+    color:var(--accent-2); font-weight:600; margin-bottom:22px;
+  }
+  .cover h1{
+    font-size:38px; line-height:1.25; margin:0 0 18px; font-weight:700; max-width:640px;
+  }
+  .cover .sub{
+    font-size:16.5px; color:#d7e2ec; max-width:560px; margin-bottom:56px;
+  }
+  .cover .meta{
+    display:grid; grid-template-columns:1fr 1fr; gap:18px 40px;
+    border-top:1px solid rgba(255,255,255,.25); padding-top:26px; font-size:14px;
+    max-width:640px;
+  }
+  .cover .meta .label{ color:var(--accent-2); font-size:11px; text-transform:uppercase; letter-spacing:.08em; margin-bottom:4px;}
+  .cover .badge{
+    position:relative; z-index:1;
+    display:inline-block; margin-top:34px; padding:9px 18px; border-radius:999px;
+    background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.35);
+    font-size:13px; font-weight:600; letter-spacing:.03em;
+  }
+  .content{ padding:56px 70px 20px; }
+  h2.section-title{
+    font-size:22px; color:var(--navy); margin:52px 0 18px;
+    padding-bottom:10px; border-bottom:2px solid var(--accent);
+    display:flex; align-items:center; gap:10px;
+  }
+  h2.section-title .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:30px;height:30px;border-radius:8px;background:var(--navy);color:#fff;
+    font-size:14px; flex:none;
+  }
+  h3{ font-size:16.5px; color:var(--navy-2); margin:26px 0 10px; }
+  p{ margin:0 0 12px; color:var(--ink); font-size:14.5px; }
+  .muted{ color:var(--muted); }
+  ul, ol{ margin:0 0 14px; padding-left:22px; font-size:14.5px; }
+  li{ margin-bottom:6px; }
+  .lead{
+    font-size:16px; color:var(--navy-2); background:var(--bg-soft);
+    border-left:4px solid var(--accent); padding:18px 22px; border-radius:6px; margin:0 0 26px;
+  }
+  table{ width:100%; border-collapse:collapse; margin:14px 0 26px; font-size:13.6px; }
+  th, td{ border:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top; }
+  th{ background:var(--navy); color:#fff; font-weight:600; font-size:12.6px; text-transform:uppercase; letter-spacing:.03em; }
+  tr:nth-child(even) td{ background:var(--bg-soft); }
+  .tag{
+    display:inline-block; padding:3px 10px; border-radius:999px; font-size:11.5px; font-weight:700;
+    letter-spacing:.02em; text-transform:uppercase;
+  }
+  .tag.mvp{ background:#e7f3ec; color:var(--green); }
+  .tag.p2{ background:#eef2fb; color:#33468a; }
+  .tag.p3{ background:#fbeee4; color:#a1541b; }
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:18px 0 28px; }
+  .card{
+    border:1px solid var(--line); border-radius:10px; padding:18px 18px 16px; background:var(--bg-soft);
+  }
+  .card h4{ margin:0 0 8px; font-size:14.5px; color:var(--navy); }
+  .card .kpi{ font-size:22px; font-weight:700; color:var(--navy-2); margin-bottom:2px;}
+  .card .kpi-label{ font-size:11.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em;}
+  .verdict{
+    display:flex; gap:20px; align-items:center; background:var(--navy);
+    color:#fff; border-radius:12px; padding:26px 28px; margin:18px 0 30px;
+  }
+  .verdict .big{ font-size:30px; font-weight:800; color:var(--accent-2); white-space:nowrap; }
+  .verdict .desc{ font-size:14px; color:#dbe6ef; }
+  .flow{
+    display:flex; flex-direction:column; align-items:center; margin:22px 0 30px;
+    font-size:13.5px;
+  }
+  .flow .box{
+    background:var(--navy); color:#fff; padding:12px 22px; border-radius:8px; font-weight:600;
+    box-shadow:0 3px 10px rgba(15,36,56,.25);
+  }
+  .flow .arrow{ width:2px; height:22px; background:var(--line-strong,#9fb0be); margin:2px 0; }
+  .flow .row{ display:flex; gap:26px; margin-top:4px; }
+  .flow .sub{
+    background:#fff; border:2px solid var(--navy-2); color:var(--navy-2); padding:10px 16px;
+    border-radius:8px; font-weight:600; text-align:center; min-width:140px;
+  }
+  .flow .sub .role{ display:block; font-size:11.5px; font-weight:500; color:var(--muted); margin-top:2px;}
+  .connector{ display:flex; justify-content:center; gap:26px; }
+  .connector .line{ width:2px; height:18px; background:#9fb0be; }
+  footer.doc-footer{
+    text-align:center; color:var(--muted); font-size:12px; padding:30px 20px 46px; border-top:1px solid var(--line); margin-top:40px;
+  }
+  .risk-high{ color:var(--red); font-weight:700; }
+  .risk-med{ color:#a1741b; font-weight:700; }
+  .risk-low{ color:var(--green); font-weight:700; }
+  .toc{ background:var(--bg-soft); border:1px solid var(--line); border-radius:10px; padding:22px 26px; margin:0 0 10px;}
+  .toc a{ color:var(--navy-2); text-decoration:none; font-size:14px; }
+  .toc ol{ columns:2; -webkit-columns:2; margin:0; }
+  .toc li{ margin-bottom:8px; break-inside:avoid; }
+  .callout{
+    border:1px dashed var(--accent); background:#fdf7ec; border-radius:8px; padding:14px 18px; font-size:13.8px; margin:14px 0 24px;
+  }
+  .signature{
+    display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:30px;
+  }
+  .signature .box{ border-top:1px solid var(--ink); padding-top:8px; font-size:13px; color:var(--muted); }
+  @media print{
+    body{ background:#fff; }
+    .page{ box-shadow:none; }
+    h2.section-title{ break-after:avoid; }
+    table, .card, .flow{ break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="eyebrow">Implementation Proposal</div>
+    <h1>Autonomous B2B Sales Agent System<br>on the Claude Platform</h1>
+    <div class="sub">A phased, risk-managed roadmap to design, build, and operate a multi-agent AI sales engine for Cyber Future Pty Ltd — from a lean MVP to a fully autonomous, self-optimizing pipeline.</div>
+    <div class="meta">
+      <div><div class="label">Prepared for</div>Cyber Future Pty Ltd (Ben Tan)</div>
+      <div><div class="label">Prepared by</div>ARKA</div>
+      <div><div class="label">Document date</div>5 July 2026</div>
+      <div><div class="label">Proposal reference</div>CFA-AISALES-2026-01</div>
+    </div>
+    <div class="badge">Recommended project size: MEDIUM &nbsp;•&nbsp; Estimated duration: 10–14 weeks</div>
+  </div>
+
+  <div class="content">
+
+    <div class="toc">
+      <strong style="color:var(--navy);">Contents</strong>
+      <ol>
+        <li><a href="#exec">Executive Summary</a></li>
+        <li><a href="#understanding">Project Understanding</a></li>
+        <li><a href="#sizing">Project Size &amp; Complexity Assessment</a></li>
+        <li><a href="#architecture">Proposed Architecture</a></li>
+        <li><a href="#phasing">Phased Delivery Plan</a></li>
+        <li><a href="#timeline">Timeline Summary</a></li>
+        <li><a href="#cost">Cost Estimate</a></li>
+        <li><a href="#compliance">Compliance &amp; Risk Considerations</a></li>
+        <li><a href="#team">Team &amp; Roles</a></li>
+        <li><a href="#assumptions">Assumptions &amp; Out of Scope</a></li>
+        <li><a href="#risks">Risk Register</a></li>
+        <li><a href="#next">Next Steps</a></li>
+        <li><a href="#glossary">Appendix — Glossary</a></li>
+      </ol>
+    </div>
+
+    <!-- 1 EXECUTIVE SUMMARY -->
+    <h2 class="section-title" id="exec"><span class="num">1</span>Executive Summary</h2>
+    <p class="lead">Cyber Future Pty Ltd is evaluating an autonomous, multi-agent AI sales system to identify Australian mid-market prospects with cybersecurity compliance gaps, draft tailored outreach, and triage replies — built on the Claude platform (Console, Agents, Skills, MCP connectors, Scheduled Deployments, Outcomes, and Dreaming). This document reviews the original concept, incorporates the phased-rollout guidance already agreed between the parties, and presents an independent, standard implementation proposal with a concrete scope, timeline, and cost estimate.</p>
+    <p>Rather than building the full multi-agent architecture in one pass, we recommend a <strong>three-phase delivery model</strong> — starting with a single-agent MVP focused on outreach drafting, then adding tool integrations (CRM, email, scheduling), and finally scaling to the full specialist multi-agent team with automated quality assurance and continuous optimization. This sequencing reduces risk, produces a usable product within the first 3–4 weeks, and lets Cyber Future validate results before committing further budget.</p>
+
+    <div class="verdict">
+      <div class="big">MEDIUM</div>
+      <div class="desc">Estimated effort: <strong>150–230 development hours</strong> across three phases, delivered over <strong>10–14 calendar weeks</strong>, for a total build cost of approximately <strong>USD 13,000–20,000</strong> (excluding ongoing platform/API and subscription costs). See Section 3 for the full sizing rationale.</div>
+    </div>
+
+    <div class="grid3">
+      <div class="card">
+        <div class="kpi">3</div>
+        <div class="kpi-label">Delivery Phases</div>
+      </div>
+      <div class="card">
+        <div class="kpi">10–14</div>
+        <div class="kpi-label">Weeks, End to End</div>
+      </div>
+      <div class="card">
+        <div class="kpi">~3–4 wks</div>
+        <div class="kpi-label">To First Working MVP</div>
+      </div>
+    </div>
+
+    <!-- 2 PROJECT UNDERSTANDING -->
+    <h2 class="section-title" id="understanding"><span class="num">2</span>Project Understanding</h2>
+    <p>Cyber Future Australia provides cybersecurity services (vulnerability assessments, managed SOC, compliance alignment against frameworks such as the ACSC Essential Eight and ISO 27001) to Australian mid-market organisations. The business wants to automate top-of-funnel B2B sales activity — prospect research, personalised outreach, and reply triage — using AI agents rather than a traditional SDR team.</p>
+    <p>A structural concept was originally drafted by an interim AI/ML student and shared for review. It describes an end-state architecture consisting of:</p>
+    <ul>
+      <li>A <strong>Lead Agent ("Sales Director")</strong> that orchestrates the pipeline and enforces compliance rules;</li>
+      <li>Three <strong>specialist subagents</strong> — a <em>Lead Miner</em> (market research &amp; list building), a <em>Copywriter &amp; SDR</em> (personalised outreach drafting), and a <em>Closing Analyst</em> (reply classification and escalation);</li>
+      <li>A knowledge base of <strong>Skills</strong> (playbook, Ideal Customer Profile, brand voice) rather than model fine-tuning;</li>
+      <li><strong>MCP connectors</strong> for CRM (HubSpot/Salesforce), email/LinkedIn delivery, and file/bash tooling;</li>
+      <li>Platform-level automation via <strong>Scheduled Deployments</strong>, an <strong>Outcomes</strong> quality-assurance rubric, and a <strong>Dreaming</strong> background process for continuous learning from past sessions.</li>
+    </ul>
+    <p>In the subsequent internal review (email thread, 25 June – 27 June 2026), the proposal was assessed as a strong long-term vision with a sound emphasis on knowledge-base engineering over model training, but lacking a staged implementation roadmap. The reviewer's recommended phasing — MVP first, then tool integration, then full multi-agent scale-out — has been approved by Ben Tan and forms the backbone of this proposal. Cyber Future also indicated an initial operating budget of <strong>USD 100/month</strong> in Claude platform credit, which this proposal treats as an ongoing run-cost target to validate in Phase 1 (see Section 8).</p>
+
+    <div class="callout">
+      <strong>Note on scope of this document:</strong> This proposal covers the <em>engineering build</em> of the system described above. It assumes Cyber Future provides the underlying subject-matter content (service playbook, case studies, pricing, brand voice guidelines) and holds the necessary Claude platform, CRM, and email accounts/licences, or authorises the delivery team to provision them.
+    </div>
+
+    <!-- 3 SIZING -->
+    <h2 class="section-title" id="sizing"><span class="num">3</span>Project Size &amp; Complexity Assessment</h2>
+    <p>We classify this engagement as a <strong>Medium-sized project</strong> (not Small, not Large). The reasoning:</p>
+    <table>
+      <tr><th style="width:26%">Factor</th><th style="width:37%">Why it pulls toward Medium</th><th>Why it is not Small / not Large</th></tr>
+      <tr>
+        <td>Platform leverage</td>
+        <td>Built on Claude's managed Agent platform (Agents, Skills, MCP, Scheduled Deployments, Outcomes) — no custom orchestration engine, database, or hosting infrastructure needs to be engineered from scratch.</td>
+        <td><span class="risk-low">Not Large</span> — a fully custom multi-agent platform built without a managed foundation would typically run 400+ hours and multiple engineers.</td>
+      </tr>
+      <tr>
+        <td>Number of integrations</td>
+        <td>Requires at least two external system integrations (CRM + email/LinkedIn), each needing authentication, data mapping, and human-in-the-loop safeguards.</td>
+        <td><span class="risk-med">Not Small</span> — a single-agent chatbot or a one-off script with no external system integration would typically be 20–40 hours.</td>
+      </tr>
+      <tr>
+        <td>Domain &amp; compliance sensitivity</td>
+        <td>Outbound sales copy touching cybersecurity claims and Australian consumer/privacy law requires careful prompt engineering, guardrails, and a mandatory human-approval step before any message is sent (see Section 8).</td>
+        <td>Adds real engineering and review overhead beyond a purely internal tool, but does not require a dedicated legal/compliance engineering workstream.</td>
+      </tr>
+      <tr>
+        <td>Multi-agent orchestration</td>
+        <td>Three specialist subagents plus an orchestrator, each with distinct tools, prompts, and success criteria (Outcomes rubrics) — meaningfully more complex than a single-prompt assistant.</td>
+        <td>Complexity is bounded because subagent responsibilities are narrow and sequential rather than deeply interdependent.</td>
+      </tr>
+      <tr>
+        <td>Phased delivery</td>
+        <td>Full scope spans 3 phases and 10–14 weeks, with iteration and client feedback built into each phase.</td>
+        <td>Comparable to a typical mid-sized automation/integration engagement, not a multi-quarter platform build.</td>
+      </tr>
+    </table>
+    <p class="muted">If Cyber Future wishes to stop after Phase 1, that phase alone is appropriately classified as a <strong>Small</strong> engagement (~40–60 hours, 3–4 weeks). The Medium classification applies to the full three-phase scope described in this proposal.</p>
+
+    <!-- 4 ARCHITECTURE -->
+    <h2 class="section-title" id="architecture"><span class="num">4</span>Proposed Architecture</h2>
+    <p>The target end-state architecture (delivered incrementally across the three phases) mirrors the originally proposed structure:</p>
+    <div class="flow">
+      <div class="box">Lead Agent — "Sales Director" (Orchestrator)</div>
+      <div class="arrow"></div>
+      <div class="connector"><div class="line"></div><div class="line"></div><div class="line"></div></div>
+      <div class="row">
+        <div class="sub">Lead Miner<span class="role">Market research &amp; list building</span></div>
+        <div class="sub">Copywriter &amp; SDR<span class="role">Personalised outreach drafting</span></div>
+        <div class="sub">Closing Analyst<span class="role">Reply triage &amp; escalation</span></div>
+      </div>
+    </div>
+    <p>Supporting layers:</p>
+    <ul>
+      <li><strong>Knowledge base ("Skills"):</strong> service playbook, Ideal Customer Profile (industry, company size, tech stack), brand voice guide, and case studies — no model fine-tuning required.</li>
+      <li><strong>Tool integrations (MCP):</strong> CRM (HubSpot/Salesforce) for contact and deal-stage sync; email/LinkedIn delivery with a mandatory human-approval gate; file/bash tools for structured lead lists and logs.</li>
+      <li><strong>Automation layer:</strong> Scheduled Deployments for recurring lead-generation and inbox-triage runs; an Outcomes rubric that automatically grades lead-quality and outreach-quality before anything ships; Dreaming for longer-horizon pattern extraction from past sessions.</li>
+    </ul>
+
+    <!-- 5 PHASING -->
+    <h2 class="section-title" id="phasing"><span class="num">5</span>Phased Delivery Plan</h2>
+
+    <h3><span class="tag mvp">Phase 1 · MVP</span> &nbsp; Single AI Sales Assistant</h3>
+    <p><strong>Goal:</strong> Prove the core value loop — research, personalised drafting, and reply summarisation — with a single agent and no external system integration yet.</p>
+    <ul>
+      <li>Build the knowledge base: service playbook, ICP definition, brand-voice guide as Skills documents.</li>
+      <li>Configure one Claude agent with web search/fetch tools to identify candidate companies and produce structured (CSV) lead lists.</li>
+      <li>Implement outreach-drafting logic mapping prospect pain points to Cyber Future's services, with brand-voice and no-scare-tactics guardrails.</li>
+      <li>Implement reply summarisation (manual paste or inbox export) into intent categories (objection, pricing request, meeting request).</li>
+      <li>Manual run-through with Cyber Future on 15–20 real prospects; collect feedback and tune prompts/Skills.</li>
+    </ul>
+    <p><strong>Deliverables:</strong> working single-agent workflow, Skills/knowledge-base files, sample lead list &amp; outreach drafts, short usage guide.</p>
+    <p><strong>Effort:</strong> 40–60 hours &nbsp;|&nbsp; <strong>Duration:</strong> 3–4 weeks &nbsp;|&nbsp; <strong>Exit criteria:</strong> Cyber Future approves outreach quality on a sample batch and confirms the approach before integration work begins.</p>
+
+    <h3><span class="tag p2">Phase 2 · Integration</span> &nbsp; Tools &amp; Basic Workflow Automation</h3>
+    <p><strong>Goal:</strong> Connect the MVP to real business systems and introduce a safe, human-approved send workflow.</p>
+    <ul>
+      <li>CRM integration (HubSpot or Salesforce, per client preference): duplicate-lead checks, contact creation, deal-stage updates.</li>
+      <li>Email delivery integration with a mandatory human-in-the-loop approval step before any message leaves the system.</li>
+      <li>Calendar/scheduling link integration for meeting booking.</li>
+      <li>Basic workflow automation: triggered runs instead of fully manual execution; structured logging of every lead and outreach action for auditability.</li>
+      <li>Credential vault setup and access-scoping for all connected systems.</li>
+    </ul>
+    <p><strong>Deliverables:</strong> CRM + email/calendar integrations, approval-queue interface or process, audit log, updated documentation.</p>
+    <p><strong>Effort:</strong> 50–70 hours &nbsp;|&nbsp; <strong>Duration:</strong> 3–4 weeks &nbsp;|&nbsp; <strong>Exit criteria:</strong> end-to-end flow from lead discovery to a human-approved sent email, with CRM correctly reflecting each stage.</p>
+
+    <h3><span class="tag p3">Phase 3 · Scale-Out</span> &nbsp; Multi-Agent Team, QA &amp; Continuous Optimization</h3>
+    <p><strong>Goal:</strong> Expand into the full specialist multi-agent architecture with automated quality assurance and scheduled, low-touch operation.</p>
+    <ul>
+      <li>Split the MVP agent into the three specialist subagents (Lead Miner, Copywriter &amp; SDR, Closing Analyst) under the Sales Director orchestrator.</li>
+      <li>Define and implement Outcomes rubrics (e.g., ICP-fit checks for lead lists; localisation/regulatory-mention/no-typo checks for outreach copy) with automatic reject-and-retry behaviour.</li>
+      <li>Configure Scheduled Deployments (e.g., weekly lead-generation run, 2-hourly inbox triage).</li>
+      <li>Enable Dreaming for asynchronous pattern extraction from objections and rejections, feeding an updated long-term memory store.</li>
+      <li>Load and performance testing; refine approval-gate ergonomics based on Phase 2 usage data.</li>
+    </ul>
+    <p><strong>Deliverables:</strong> full multi-agent deployment, documented Outcomes rubrics, scheduled-run configuration, Dreaming enablement, handover documentation and training session for Cyber Future staff.</p>
+    <p><strong>Effort:</strong> 70–100 hours &nbsp;|&nbsp; <strong>Duration:</strong> 4–6 weeks &nbsp;|&nbsp; <strong>Exit criteria:</strong> system runs on schedule with minimal manual intervention and meets agreed lead-quality and outreach-quality thresholds for two consecutive weekly cycles.</p>
+
+    <!-- 6 TIMELINE -->
+    <h2 class="section-title" id="timeline"><span class="num">6</span>Timeline Summary</h2>
+    <table>
+      <tr><th>Week</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th></tr>
+      <tr><td><strong>Phase 1 — MVP</strong></td><td colspan="4" style="background:#e7f3ec;text-align:center;">●●●●</td><td colspan="10"></td></tr>
+      <tr><td><strong>Phase 2 — Integration</strong></td><td colspan="4"></td><td colspan="4" style="background:#eef2fb;text-align:center;">●●●●</td><td colspan="6"></td></tr>
+      <tr><td><strong>Phase 3 — Scale-Out</strong></td><td colspan="8"></td><td colspan="6" style="background:#fbeee4;text-align:center;">●●●●●●</td></tr>
+    </table>
+    <p class="muted">Timeline assumes prompt client feedback (within 2–3 business days per review cycle) and timely provisioning of CRM/email access. Delays in access or content (playbook, case studies) will extend the schedule accordingly.</p>
+
+    <!-- 7 removed merged into 6, continue numbering with cost as 7 -->
+    <h2 class="section-title" id="cost"><span class="num">7</span>Cost Estimate</h2>
+    <p>Cost is presented as an hourly-effort estimate at a blended rate of <strong>USD 70/hour</strong> for AI/agent engineering work (adjust to your local market rate or preferred fixed-price arrangement). Figures exclude GST/taxes and third-party subscription costs.</p>
+    <table>
+      <tr><th>Phase</th><th>Effort (hours)</th><th>Cost @ USD 70/hr</th><th>Duration</th></tr>
+      <tr><td>Phase 1 — MVP</td><td>40–60</td><td>USD 2,800 – 4,200</td><td>3–4 weeks</td></tr>
+      <tr><td>Phase 2 — Integration</td><td>50–70</td><td>USD 3,500 – 4,900</td><td>3–4 weeks</td></tr>
+      <tr><td>Phase 3 — Scale-Out</td><td>70–100</td><td>USD 4,900 – 7,000</td><td>4–6 weeks</td></tr>
+      <tr><td><strong>Total build cost</strong></td><td><strong>160–230</strong></td><td><strong>USD 11,200 – 16,100</strong></td><td><strong>10–14 weeks</strong></td></tr>
+    </table>
+    <p class="muted">A contingency of 15–20% is recommended on top of the total above for scope refinement during Phases 2–3, bringing a realistic all-in build budget to approximately <strong>USD 13,000–19,500</strong>.</p>
+
+    <h3>Ongoing run costs (post-delivery, monthly)</h3>
+    <table>
+      <tr><th>Item</th><th>Estimated monthly cost</th><th>Notes</th></tr>
+      <tr><td>Claude platform usage (API/credits)</td><td>USD 150 – 400+</td><td>Scales with lead volume and run frequency; the originally proposed USD 100/month is likely tight once weekly lead-gen + 2-hourly triage are both running — validate actual usage at the end of Phase 1 before committing to Phase 3's schedule cadence.</td>
+      <tr><td>CRM subscription (if not already licensed)</td><td>USD 20 – 90 / seat</td><td>Depends on HubSpot/Salesforce tier already in use.</td></tr>
+      <tr><td>Email sending / deliverability tooling</td><td>USD 0 – 50</td><td>Depends on existing mailbox/ESP.</td></tr>
+      <tr><td>Maintenance &amp; prompt tuning (optional retainer)</td><td>USD 400 – 900</td><td>Recommended for the first 2–3 months post-launch to tune rubrics and copy based on real replies.</td></tr>
+    </table>
+
+    <!-- 8 COMPLIANCE -->
+    <h2 class="section-title" id="compliance"><span class="num">8</span>Compliance &amp; Risk Considerations</h2>
+    <p>Automated B2B outreach in Australia must be designed around two pieces of legislation from day one:</p>
+    <ul>
+      <li><strong>Spam Act 2003 (Cth):</strong> commercial electronic messages require consent (which B2B "reasonable business relationship" inference can sometimes satisfy, but must be assessed per message), a clear sender identity, and a functional unsubscribe mechanism.</li>
+      <li><strong>Privacy Act 1988 (Cth) / Australian Privacy Principles:</strong> storing and processing prospect and decision-maker personal information (names, roles, contact details) in the CRM and in AI tool context must follow the client's existing privacy policy and data-handling practices.</li>
+    </ul>
+    <p>Accordingly, this proposal treats the following as <strong>mandatory</strong>, not optional, controls: a human-in-the-loop approval step before any outbound email/LinkedIn message is sent (as already noted in the original concept), a no-fabrication guardrail on security-gap claims, and an audit log of every message sent and every lead contacted.</p>
+
+    <!-- 9 TEAM -->
+    <h2 class="section-title" id="team"><span class="num">9</span>Team &amp; Roles</h2>
+    <table>
+      <tr><th>Role</th><th>Responsibility</th><th>Approx. involvement</th></tr>
+      <tr><td>AI/Agent Engineer (lead builder)</td><td>Agent/Skill design, prompt engineering, MCP integrations, Outcomes rubrics, deployment</td><td>Full-time across all 3 phases</td></tr>
+      <tr><td>Integration support (part-time, Phase 2–3)</td><td>CRM/email API specifics, credential vault setup</td><td>As needed, ~10–15 hours total</td></tr>
+      <tr><td>Cyber Future stakeholder (Ben Tan or delegate)</td><td>Provide playbook/ICP/brand content, review outreach samples, approve each phase gate</td><td>2–4 hours per week during active phases</td></tr>
+    </table>
+
+    <!-- 10 ASSUMPTIONS -->
+    <h2 class="section-title" id="assumptions"><span class="num">10</span>Assumptions &amp; Out of Scope</h2>
+    <h3>Assumptions</h3>
+    <ul>
+      <li>Cyber Future provides source content: service descriptions, pricing model, case studies, and brand-voice guidance, or is available for structured interviews to produce them.</li>
+      <li>Cyber Future holds (or authorises provisioning of) a Claude platform account, CRM licence, and email-sending account.</li>
+      <li>All outbound messages remain human-approved throughout Phases 1–3, per Section 8; full autonomous sending is treated as a future, separately-scoped enhancement, not part of this proposal.</li>
+      <li>Direct LinkedIn automation (auto-connecting/auto-messaging) is <strong>excluded</strong> from this scope due to LinkedIn's terms-of-service restrictions on automated activity; outreach via LinkedIn is limited to drafting content for manual sending unless the client explicitly accepts that platform risk.</li>
+    </ul>
+    <h3>Out of scope</h3>
+    <ul>
+      <li>Custom CRM or website development.</li>
+      <li>Paid advertising or non-AI marketing channels.</li>
+      <li>Legal review of outreach copy (recommended as a client-side or third-party legal task before Phase 2 go-live).</li>
+      <li>Data migration of existing historical leads (can be scoped separately if required).</li>
+    </ul>
+
+    <!-- 11 RISKS -->
+    <h2 class="section-title" id="risks"><span class="num">11</span>Risk Register</h2>
+    <table>
+      <tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th></tr>
+      <tr><td>Monthly AI usage exceeds the USD 100 target budget</td><td class="risk-high">High</td><td>Medium</td><td>Measure actual token/run cost at end of Phase 1 before scaling scheduling cadence in Phase 3.</td></tr>
+      <tr><td>Outreach copy perceived as generic or non-compliant</td><td class="risk-med">Medium</td><td>High</td><td>Outcomes rubric with automatic reject-and-rewrite; mandatory human approval gate.</td></tr>
+      <tr><td>CRM/email API access delayed by client-side IT approval</td><td class="risk-med">Medium</td><td>Medium</td><td>Request access provisioning at Phase 1 kickoff, in parallel with MVP build.</td></tr>
+      <tr><td>LinkedIn account restriction from automated activity</td><td class="risk-low">Low (if scope respected)</td><td>High</td><td>Exclude automated LinkedIn sending from scope; manual send only.</td></tr>
+      <tr><td>Scope creep from "end-state" architecture expectations</td><td class="risk-med">Medium</td><td>Medium</td><td>Phase-gate approvals; each phase has explicit exit criteria before the next is funded.</td></tr>
+    </table>
+
+    <!-- 12 NEXT STEPS -->
+    <h2 class="section-title" id="next"><span class="num">12</span>Next Steps</h2>
+    <ol>
+      <li>Review and confirm this proposal's phasing, timeline, and budget assumptions.</li>
+      <li>Provide (or schedule interviews to produce) the Phase 1 knowledge-base inputs: playbook, ICP, brand-voice guide.</li>
+      <li>Confirm CRM platform choice (HubSpot vs. Salesforce) and initiate access provisioning.</li>
+      <li>Sign off on Phase 1 statement of work and schedule kickoff.</li>
+    </ol>
+
+    <div class="signature">
+      <div class="box">Client Authorisation — Cyber Future Pty Ltd (Ben Tan)<br>Date: ____________________</div>
+      <div class="box">Delivery Team Authorisation<br>Date: ____________________</div>
+    </div>
+
+    <!-- 13 GLOSSARY -->
+    <h2 class="section-title" id="glossary"><span class="num">13</span>Appendix — Glossary of Claude Platform Terms</h2>
+    <table>
+      <tr><th>Term</th><th>Meaning</th></tr>
+      <tr><td>Agent</td><td>A Claude-based assistant configured with a system prompt, tools, and Skills to perform a defined role.</td></tr>
+      <tr><td>Skills</td><td>Structured knowledge documents (playbooks, guides, reference data) an agent consults instead of being fine-tuned on data.</td></tr>
+      <tr><td>MCP (Model Context Protocol) connector</td><td>A standard interface that lets an agent call external tools/systems (e.g., a CRM or email service) securely.</td></tr>
+      <tr><td>Managed Credential Vault</td><td>Secure storage for API keys/credentials used by agent tool integrations.</td></tr>
+      <tr><td>Scheduled Deployment</td><td>A cron-style configuration that wakes an agent to run a defined workflow at set times.</td></tr>
+      <tr><td>Outcomes</td><td>An automated grading step that checks an agent's output against a defined rubric before it is accepted, forcing a retry on failure.</td></tr>
+      <tr><td>Dreaming</td><td>A background process that analyses past agent sessions over time to extract patterns and update long-term memory.</td></tr>
+    </table>
+
+    <footer class="doc-footer">
+      Prepared for Cyber Future Pty Ltd · Proposal reference CFA-AISALES-2026-01 · This document is confidential and intended solely for the addressee.
+    </footer>
+
+  </div>
+</div>
+</body>
+</html>
